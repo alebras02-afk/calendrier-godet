@@ -7,6 +7,29 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Godet">
+<link rel="apple-touch-icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxOTIgMTkyIiB3aWR0aD0iMTkyIiBoZWlnaHQ9IjE5MiI+CiAgPHJlY3Qgd2lkdGg9IjE5MiIgaGVpZ2h0PSIxOTIiIHJ4PSIzOCIgZmlsbD0iIzFhNWZhZCIvPgogIDx0ZXh0IHg9Ijk2IiB5PSIxMzYiIGZvbnQtZmFtaWx5PSJHZW9yZ2lhLCBzZXJpZiIgZm9udC1zaXplPSIxMjAiIGZvbnQtd2VpZ2h0PSJib2xkIiBmaWxsPSJ3aGl0ZSIgdGV4dC1hbmNob3I9Im1pZGRsZSI+RzwvdGV4dD4KPC9zdmc+">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxOTIgMTkyIiB3aWR0aD0iMTkyIiBoZWlnaHQ9IjE5MiI+CiAgPHJlY3Qgd2lkdGg9IjE5MiIgaGVpZ2h0PSIxOTIiIHJ4PSIzOCIgZmlsbD0iIzFhNWZhZCIvPgogIDx0ZXh0IHg9Ijk2IiB5PSIxMzYiIGZvbnQtZmFtaWx5PSJHZW9yZ2lhLCBzZXJpZiIgZm9udC1zaXplPSIxMjAiIGZvbnQtd2VpZ2h0PSJib2xkIiBmaWxsPSJ3aGl0ZSIgdGV4dC1hbmNob3I9Im1pZGRsZSI+RzwvdGV4dD4KPC9zdmc+">
+<script>
+// Inject PWA manifest dynamically
+const iconB64 = 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxOTIgMTkyIiB3aWR0aD0iMTkyIiBoZWlnaHQ9IjE5MiI+CiAgPHJlY3Qgd2lkdGg9IjE5MiIgaGVpZ2h0PSIxOTIiIHJ4PSIzOCIgZmlsbD0iIzFhNWZhZCIvPgogIDx0ZXh0IHg9Ijk2IiB5PSIxMzYiIGZvbnQtZmFtaWx5PSJHZW9yZ2lhLCBzZXJpZiIgZm9udC1zaXplPSIxMjAiIGZvbnQtd2VpZ2h0PSJib2xkIiBmaWxsPSJ3aGl0ZSIgdGV4dC1hbmNob3I9Im1pZGRsZSI+RzwvdGV4dD4KPC9zdmc+';
+const manifest = {
+  name: 'Calendrier Godet',
+  short_name: 'Godet',
+  start_url: '.',
+  display: 'standalone',
+  background_color: '#1a5fad',
+  theme_color: '#1a5fad',
+  icons: [
+    { src: iconB64, sizes: '192x192', type: 'image/svg+xml' },
+    { src: iconB64, sizes: '512x512', type: 'image/svg+xml' }
+  ]
+};
+const blob = new Blob([JSON.stringify(manifest)], {type:'application/json'});
+const url  = URL.createObjectURL(blob);
+const link = document.createElement('link');
+link.rel = 'manifest'; link.href = url;
+document.head.appendChild(link);
+</script>
 <title>Mon Calendrier Godet</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@300;400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -479,11 +502,51 @@ body {
   transition: border-color 0.18s;
   -webkit-appearance: none;
 }
-.form-group input:focus, .form-group textarea:focus {
+.form-group input:focus, .form-group textarea:focus, .form-group select:focus {
   border-color: var(--blue-600);
   background: var(--white);
 }
 .form-group textarea { resize: none; min-height: 52px; font-size: 0.8rem; }
+
+/* Custom time picker */
+.time-picker {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  background: var(--gray-100);
+  border: 1.5px solid var(--gray-200);
+  border-radius: 8px;
+  padding: 6px 10px;
+  transition: border-color 0.18s;
+}
+.time-picker:focus-within {
+  border-color: var(--blue-600);
+  background: var(--white);
+}
+.time-picker select {
+  background: transparent;
+  border: none;
+  border-radius: 4px;
+  padding: 4px 2px;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 1rem;
+  color: var(--text);
+  outline: none;
+  -webkit-appearance: none;
+  appearance: none;
+  text-align: center;
+  width: 44px;
+  cursor: pointer;
+}
+.time-picker select:focus { background: var(--blue-50); border-radius: 4px; }
+.time-picker-sep {
+  font-family: 'IBM Plex Mono', monospace;
+  font-weight: 700;
+  font-size: 1rem;
+  color: var(--gray-400);
+  line-height: 1;
+  margin: 0 1px;
+}
 
 .day-hours-result {
   display: flex;
@@ -1018,6 +1081,45 @@ function confirmShift() {
 }
 
 // ══════════════════════════════════════════════
+// TIME PICKER HELPER
+// ══════════════════════════════════════════════
+function timePicker(ds, field, val) {
+  const hours   = Array.from({length:24},(_,i)=>String(i).padStart(2,'0'));
+  const minutes = ['00','05','10','15','20','25','30','35','40','45','50','55'];
+  const [hVal, mVal] = val ? val.split(':') : ['',''];
+
+  const hOpts = hours.map(h =>
+    `<option value="${h}" ${h===hVal?'selected':''}>${h}</option>`
+  ).join('');
+  const mOpts = minutes.map(m =>
+    `<option value="${m}" ${m===mVal?'selected':''}>${m}</option>`
+  ).join('');
+
+  return `<div class="time-picker">
+    <select onchange="updateTimePicker('${ds}','${field}',this,'h')" aria-label="Heure">
+      <option value="">hh</option>
+      ${hOpts}
+    </select>
+    <span class="time-picker-sep">:</span>
+    <select onchange="updateTimePicker('${ds}','${field}',this,'m')" aria-label="Minutes">
+      <option value="">mm</option>
+      ${mOpts}
+    </select>
+  </div>`;
+}
+
+function updateTimePicker(ds, field, changedEl, part) {
+  // Find sibling select
+  const wrapper = changedEl.closest('.time-picker');
+  const selects = wrapper.querySelectorAll('select');
+  const hSel = selects[0].value;
+  const mSel = selects[1].value;
+  if (hSel && mSel) {
+    saveWeekDay(ds, field, `${hSel}:${mSel}`);
+  }
+}
+
+// ══════════════════════════════════════════════
 // SEMAINE
 // ══════════════════════════════════════════════
 function renderWeek() {
@@ -1088,19 +1190,19 @@ function renderWeek() {
         <div class="day-form-grid">
           <div class="form-group">
             <label>Début journée</label>
-            <input type="time" value="${startVal}" onchange="saveWeekDay('${ds}','start',this.value)">
+            ${timePicker(ds,'start',startVal)}
           </div>
           <div class="form-group">
             <label>Fin journée</label>
-            <input type="time" value="${endVal}" onchange="saveWeekDay('${ds}','end',this.value)">
+            ${timePicker(ds,'end',endVal)}
           </div>
           <div class="form-group">
             <label>Début pause</label>
-            <input type="time" value="${psVal}" onchange="saveWeekDay('${ds}','pstart',this.value)">
+            ${timePicker(ds,'pstart',psVal)}
           </div>
           <div class="form-group">
             <label>Fin pause</label>
-            <input type="time" value="${peVal}" onchange="saveWeekDay('${ds}','pend',this.value)">
+            ${timePicker(ds,'pend',peVal)}
           </div>
         </div>
         <div class="form-group" style="margin-bottom:10px">
