@@ -605,16 +605,29 @@ body {
   border-radius: 20px 20px 0 0;
   width: 100%;
   max-width: 520px;
-  padding: 20px 18px 32px;
-  max-height: 92dvh;
-  overflow-y: auto;
+  max-height: 88dvh;
+  display: flex;
+  flex-direction: column;
   box-shadow: 0 -8px 40px rgba(26,95,173,0.18);
+}
+.modal-scroll {
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  padding: 20px 18px 8px;
+  flex: 1;
+}
+.modal-footer {
+  padding: 12px 18px 32px;
+  border-top: 1px solid var(--gray-200);
+  background: var(--white);
+  border-radius: 0 0 0 0;
 }
 .modal-handle {
   width: 38px; height: 4px;
   background: var(--gray-200);
   border-radius: 2px;
-  margin: 0 auto 18px;
+  margin: 16px auto 18px;
+  flex-shrink: 0;
 }
 .modal-title { font-size: 1rem; font-weight: 800; margin-bottom: 16px; color: var(--text); }
 .modal-date-label { font-size: 0.65rem; font-weight: 700; letter-spacing: 1.5px; color: var(--blue-600); text-transform: uppercase; margin-bottom: 14px; }
@@ -754,33 +767,36 @@ body {
 <div class="modal-overlay" id="shiftModal">
   <div class="modal">
     <div class="modal-handle"></div>
-    <div class="modal-title">Choisir un poste</div>
-    <div class="modal-date-label" id="modalDateLabel"></div>
+    <div class="modal-scroll">
+      <div class="modal-title">Choisir un poste</div>
+      <div class="modal-date-label" id="modalDateLabel"></div>
 
-    <div class="section-label">Matin &amp; Matin VSL</div>
-    <div class="postes-grid" id="pg-matin"></div>
-    <div class="divider"></div>
-    <div class="section-label">Après-midi &amp; Après-midi VSL</div>
-    <div class="postes-grid" id="pg-apmidi"></div>
-    <div class="divider"></div>
-    <div class="section-label">Journée</div>
-    <div class="postes-grid" id="pg-jour"></div>
-    <div class="divider"></div>
-    <div class="section-label">Week-end / Nuit</div>
-    <div class="postes-grid" id="pg-wenuit"></div>
-    <div class="divider"></div>
-    <div class="section-label">Repos / Congé</div>
-    <div class="postes-grid" id="pg-off"></div>
-    <div class="divider"></div>
+      <div class="section-label">Matin &amp; Matin VSL</div>
+      <div class="postes-grid" id="pg-matin"></div>
+      <div class="divider"></div>
+      <div class="section-label">Après-midi &amp; Après-midi VSL</div>
+      <div class="postes-grid" id="pg-apmidi"></div>
+      <div class="divider"></div>
+      <div class="section-label">Journée</div>
+      <div class="postes-grid" id="pg-jour"></div>
+      <div class="divider"></div>
+      <div class="section-label">Week-end / Nuit</div>
+      <div class="postes-grid" id="pg-wenuit"></div>
+      <div class="divider"></div>
+      <div class="section-label">Repos / Congé</div>
+      <div class="postes-grid" id="pg-off"></div>
+      <div class="divider"></div>
 
-    <div class="form-group" style="margin-bottom:14px">
-      <label>Note (facultatif)</label>
-      <textarea id="shiftNote" placeholder="Lieu, infos…" style="height:52px"></textarea>
+      <div class="form-group" style="margin-bottom:8px">
+        <label>Note (facultatif)</label>
+        <textarea id="shiftNote" placeholder="Lieu, infos…" style="height:52px"></textarea>
+      </div>
     </div>
-
-    <div style="display:flex;gap:8px">
-      <button class="btn btn-outline" onclick="closeShiftModal()">Annuler</button>
-      <button class="btn btn-primary" style="flex:1" onclick="confirmShift()">Enregistrer</button>
+    <div class="modal-footer">
+      <div style="display:flex;gap:8px">
+        <button class="btn btn-outline" onclick="closeShiftModal()">Annuler</button>
+        <button class="btn btn-primary" style="flex:1" onclick="confirmShift()">✓ Enregistrer</button>
+      </div>
     </div>
   </div>
 </div>
