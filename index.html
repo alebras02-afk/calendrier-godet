@@ -10,25 +10,11 @@
 <link rel="apple-touch-icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxOTIgMTkyIiB3aWR0aD0iMTkyIiBoZWlnaHQ9IjE5MiI+CiAgPHJlY3Qgd2lkdGg9IjE5MiIgaGVpZ2h0PSIxOTIiIHJ4PSIzOCIgZmlsbD0iIzFhNWZhZCIvPgogIDx0ZXh0IHg9Ijk2IiB5PSIxMzYiIGZvbnQtZmFtaWx5PSJHZW9yZ2lhLCBzZXJpZiIgZm9udC1zaXplPSIxMjAiIGZvbnQtd2VpZ2h0PSJib2xkIiBmaWxsPSJ3aGl0ZSIgdGV4dC1hbmNob3I9Im1pZGRsZSI+RzwvdGV4dD4KPC9zdmc+">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxOTIgMTkyIiB3aWR0aD0iMTkyIiBoZWlnaHQ9IjE5MiI+CiAgPHJlY3Qgd2lkdGg9IjE5MiIgaGVpZ2h0PSIxOTIiIHJ4PSIzOCIgZmlsbD0iIzFhNWZhZCIvPgogIDx0ZXh0IHg9Ijk2IiB5PSIxMzYiIGZvbnQtZmFtaWx5PSJHZW9yZ2lhLCBzZXJpZiIgZm9udC1zaXplPSIxMjAiIGZvbnQtd2VpZ2h0PSJib2xkIiBmaWxsPSJ3aGl0ZSIgdGV4dC1hbmNob3I9Im1pZGRsZSI+RzwvdGV4dD4KPC9zdmc+">
 <script>
-// Inject PWA manifest dynamically
-const iconB64 = 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxOTIgMTkyIiB3aWR0aD0iMTkyIiBoZWlnaHQ9IjE5MiI+CiAgPHJlY3Qgd2lkdGg9IjE5MiIgaGVpZ2h0PSIxOTIiIHJ4PSIzOCIgZmlsbD0iIzFhNWZhZCIvPgogIDx0ZXh0IHg9Ijk2IiB5PSIxMzYiIGZvbnQtZmFtaWx5PSJHZW9yZ2lhLCBzZXJpZiIgZm9udC1zaXplPSIxMjAiIGZvbnQtd2VpZ2h0PSJib2xkIiBmaWxsPSJ3aGl0ZSIgdGV4dC1hbmNob3I9Im1pZGRsZSI+RzwvdGV4dD4KPC9zdmc+';
-const manifest = {
-  name: 'Calendrier Godet',
-  short_name: 'Godet',
-  start_url: '.',
-  display: 'standalone',
-  background_color: '#1a5fad',
-  theme_color: '#1a5fad',
-  icons: [
-    { src: iconB64, sizes: '192x192', type: 'image/svg+xml' },
-    { src: iconB64, sizes: '512x512', type: 'image/svg+xml' }
-  ]
-};
-const blob = new Blob([JSON.stringify(manifest)], {type:'application/json'});
-const url  = URL.createObjectURL(blob);
-const link = document.createElement('link');
-link.rel = 'manifest'; link.href = url;
-document.head.appendChild(link);
+const iconB64='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxOTIgMTkyIiB3aWR0aD0iMTkyIiBoZWlnaHQ9IjE5MiI+CiAgPHJlY3Qgd2lkdGg9IjE5MiIgaGVpZ2h0PSIxOTIiIHJ4PSIzOCIgZmlsbD0iIzFhNWZhZCIvPgogIDx0ZXh0IHg9Ijk2IiB5PSIxMzYiIGZvbnQtZmFtaWx5PSJHZW9yZ2lhLCBzZXJpZiIgZm9udC1zaXplPSIxMjAiIGZvbnQtd2VpZ2h0PSJib2xkIiBmaWxsPSJ3aGl0ZSIgdGV4dC1hbmNob3I9Im1pZGRsZSI+RzwvdGV4dD4KPC9zdmc+';
+const manifest={name:'Calendrier Godet',short_name:'Godet',start_url:'.',display:'standalone',background_color:'#1a5fad',theme_color:'#1a5fad',icons:[{src:iconB64,sizes:'192x192',type:'image/svg+xml'},{src:iconB64,sizes:'512x512',type:'image/svg+xml'}]};
+const blob=new Blob([JSON.stringify(manifest)],{type:'application/json'});
+const murl=URL.createObjectURL(blob);
+const ml=document.createElement('link');ml.rel='manifest';ml.href=murl;document.head.appendChild(ml);
 </script>
 <title>Mon Calendrier Godet</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -52,10 +38,10 @@ document.head.appendChild(link);
   --gray-600: #5a6a7e;
   --gray-800: #2c3a4e;
   --text:     #1c2b3a;
-  --radius:   12px;
-  --radius-sm: 8px;
-  --shadow:   0 2px 12px rgba(26,95,173,0.10);
-  --shadow-md:0 4px 24px rgba(26,95,173,0.16);
+  --radius:   14px;
+  --radius-sm: 9px;
+  --shadow:   0 2px 12px rgba(26,95,173,0.08);
+  --shadow-md:0 4px 24px rgba(26,95,173,0.14);
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
@@ -72,76 +58,73 @@ body {
 
 /* ── HEADER ── */
 .header {
-  background: var(--blue-700);
-  padding: 16px 20px 12px;
+  background: linear-gradient(135deg, #1a4590 0%, #1a5fad 60%, #2272cc 100%);
+  padding: 14px 18px 10px;
   position: sticky;
   top: 0;
   z-index: 100;
-  box-shadow: 0 2px 16px rgba(26,95,173,0.25);
+  box-shadow: 0 3px 20px rgba(26,95,173,0.3);
 }
 .header-top {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 4px;
 }
-.header-logo {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-.header-cross {
-  width: 28px;
-  height: 28px;
-  background: var(--white);
-  border-radius: 6px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-.header-cross svg { width: 18px; height: 18px; }
-.header-title {
-  font-size: 1rem;
-  font-weight: 800;
-  color: var(--white);
-  letter-spacing: -0.3px;
-  line-height: 1.1;
-}
-.header-sub {
-  font-size: 0.65rem;
-  color: var(--blue-200);
-  font-weight: 500;
-  letter-spacing: 0.5px;
-}
-.header-info {
-  text-align: right;
-}
-.header-date {
+.header-logo { display: flex; align-items: center; gap: 10px; }
+.header-icon {
+  width: 34px; height: 34px;
+  background: rgba(255,255,255,0.15);
+  border: 1.5px solid rgba(255,255,255,0.3);
+  border-radius: 9px;
+  display: flex; align-items: center; justify-content: center;
   font-family: 'IBM Plex Mono', monospace;
-  font-size: 0.72rem;
-  color: var(--blue-200);
-  line-height: 1.5;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: white;
+  letter-spacing: -1px;
 }
-.header-week {
+.header-title { font-size: 1rem; font-weight: 800; color: var(--white); letter-spacing: -0.3px; line-height: 1.1; }
+.header-sub { font-size: 0.6rem; color: rgba(255,255,255,0.6); font-weight: 600; letter-spacing: 1px; text-transform: uppercase; margin-top: 1px; }
+.header-right { text-align: right; }
+.header-date { font-family: 'IBM Plex Mono', monospace; font-size: 0.68rem; color: rgba(255,255,255,0.8); line-height: 1.5; }
+.header-week-badge {
+  display: inline-block;
+  background: rgba(255,255,255,0.18);
+  border: 1px solid rgba(255,255,255,0.25);
+  border-radius: 20px;
+  padding: 2px 9px;
   font-family: 'IBM Plex Mono', monospace;
-  font-size: 0.65rem;
-  color: var(--blue-400);
+  font-size: 0.6rem;
+  color: rgba(255,255,255,0.9);
+  font-weight: 600;
+  margin-top: 3px;
 }
+
+/* Week progress bar */
+.week-progress-bar {
+  margin-top: 10px;
+  display: flex;
+  gap: 3px;
+}
+.wpb-day {
+  flex: 1;
+  height: 4px;
+  background: rgba(255,255,255,0.2);
+  border-radius: 2px;
+  transition: background 0.3s;
+}
+.wpb-day.done { background: rgba(255,255,255,0.7); }
+.wpb-day.today { background: white; }
 
 /* ── TABS ── */
 .tabs {
   display: flex;
   background: var(--white);
   border-bottom: 2px solid var(--gray-200);
-  overflow-x: auto;
-  -webkit-overflow-scrolling: touch;
-  scrollbar-width: none;
 }
-.tabs::-webkit-scrollbar { display: none; }
 .tab {
   flex: 1;
-  min-width: 80px;
-  padding: 12px 8px;
+  padding: 11px 6px;
   border: none;
   background: transparent;
   color: var(--gray-400);
@@ -152,23 +135,19 @@ body {
   border-bottom: 3px solid transparent;
   margin-bottom: -2px;
   transition: all 0.2s;
-  letter-spacing: 0.2px;
   text-align: center;
   white-space: nowrap;
 }
-.tab.active {
-  color: var(--blue-700);
-  border-bottom-color: var(--blue-700);
-}
+.tab.active { color: var(--blue-700); border-bottom-color: var(--blue-700); }
 
 /* ── CONTENT ── */
 .content { flex: 1; overflow-y: auto; }
-.page { display: none; padding: 16px; }
+.page { display: none; padding: 14px; }
 .page.active { display: block; }
 
 /* ── SECTION LABEL ── */
 .section-label {
-  font-size: 0.62rem;
+  font-size: 0.6rem;
   font-weight: 700;
   letter-spacing: 2px;
   text-transform: uppercase;
@@ -176,51 +155,33 @@ body {
   margin-bottom: 10px;
 }
 
-/* ── CARDS ── */
+/* ── CARD ── */
 .card {
   background: var(--white);
   border: 1px solid var(--gray-200);
   border-radius: var(--radius);
-  padding: 16px;
-  margin-bottom: 12px;
+  padding: 14px;
+  margin-bottom: 10px;
   box-shadow: var(--shadow);
 }
 
 /* ── POSTES PALETTE ── */
-.postes-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 8px;
-  margin-bottom: 4px;
-}
+.postes-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 7px; margin-bottom: 4px; }
 .poste-chip {
-  border-radius: 8px;
-  padding: 9px 6px;
+  border-radius: 9px;
+  padding: 10px 4px;
   text-align: center;
   cursor: pointer;
   border: 2px solid transparent;
   transition: all 0.15s;
   user-select: none;
 }
-.poste-chip:active { transform: scale(0.94); }
-.poste-chip .poste-code {
-  font-family: 'IBM Plex Mono', monospace;
-  font-size: 0.8rem;
-  font-weight: 600;
-  display: block;
-  line-height: 1;
-}
-.poste-chip .poste-label {
-  font-size: 0.58rem;
-  font-weight: 600;
-  display: block;
-  margin-top: 3px;
-  opacity: 0.8;
-  line-height: 1.2;
-}
-.poste-chip.selected { border-color: var(--blue-700) !important; box-shadow: 0 0 0 3px rgba(26,95,173,0.18); }
+.poste-chip:active { transform: scale(0.93); }
+.poste-chip .poste-code { font-family: 'IBM Plex Mono', monospace; font-size: 0.78rem; font-weight: 700; display: block; line-height: 1; }
+.poste-chip .poste-label { font-size: 0.55rem; font-weight: 600; display: block; margin-top: 3px; opacity: 0.75; line-height: 1.2; }
+.poste-chip.selected { border-color: var(--blue-700) !important; box-shadow: 0 0 0 3px rgba(26,95,173,0.2); transform: scale(1.04); }
 
-/* Couleurs par catégorie */
+/* Poste colors */
 .p-matin    { background: #dbeafe; color: #1e40af; }
 .p-matin-v  { background: #a5c8f0; color: #1e3a8a; }
 .p-apmidi   { background: #ffedd5; color: #c2410c; }
@@ -231,19 +192,154 @@ body {
 .p-off      { background: #f3f4f6; color: #4b5563; }
 .p-conge    { background: #ccfbf1; color: #0f766e; }
 
-/* Calendar day fully colored when has poste */
-.cal-day.has-poste {
-  border: none !important;
+/* ── WEEK HEADER ── */
+.week-nav {
+  background: var(--white);
+  border: 1px solid var(--gray-200);
+  border-radius: var(--radius);
+  padding: 12px 14px;
+  margin-bottom: 10px;
+  box-shadow: var(--shadow);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
 }
-.cal-day.has-poste .day-num { color: inherit; font-weight: 800; font-size: 0.82rem; }
-.cal-day.has-poste.today  { outline: 2.5px solid var(--blue-700); outline-offset: 2px; }
-.cal-day.has-poste.selected { outline: 2.5px solid var(--blue-900); outline-offset: 2px; opacity: 0.85; }
+.week-nav-center { flex: 1; text-align: center; }
+.week-nav-label { font-size: 0.6rem; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: var(--gray-400); }
+.week-nav-range { font-size: 0.82rem; font-weight: 800; color: var(--text); margin-top: 2px; }
+.week-nav-badge {
+  display: inline-block;
+  background: var(--blue-50);
+  border: 1px solid var(--blue-200);
+  border-radius: 20px;
+  padding: 2px 10px;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.65rem;
+  color: var(--blue-700);
+  font-weight: 600;
+  margin-top: 4px;
+}
+.week-total-pill {
+  background: var(--blue-700);
+  color: white;
+  border-radius: 10px;
+  padding: 8px 12px;
+  text-align: center;
+  min-width: 64px;
+}
+.week-total-val { font-family: 'IBM Plex Mono', monospace; font-size: 1.1rem; font-weight: 600; line-height: 1; }
+.week-total-lbl { font-size: 0.52rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.8px; opacity: 0.75; margin-top: 3px; }
 
-/* Pause toggle button */
+/* ── DAY CARD ── */
+.day-card {
+  border-radius: var(--radius);
+  margin-bottom: 9px;
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  border: 1px solid var(--gray-200);
+  transition: box-shadow 0.2s;
+}
+.day-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 11px 14px;
+  cursor: pointer;
+  position: relative;
+}
+/* Default header background */
+.day-card-header { background: var(--gray-100); border-bottom: 1px solid var(--gray-200); }
+/* Colored header when poste assigned */
+.day-card-header.colored { border-bottom: none; }
+.day-card-header.colored .day-card-name { color: inherit; }
+.day-card-left { display: flex; align-items: center; gap: 8px; }
+.today-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--blue-600); flex-shrink: 0; }
+.day-card-name { font-weight: 800; font-size: 0.85rem; }
+.day-card-date { font-family: 'IBM Plex Mono', monospace; font-size: 0.68rem; color: var(--gray-400); }
+.day-card-right { display: flex; align-items: center; gap: 8px; }
+.day-card-poste { font-family: 'IBM Plex Mono', monospace; font-size: 0.68rem; font-weight: 700; padding: 3px 8px; border-radius: 5px; }
+.day-card-hours { font-family: 'IBM Plex Mono', monospace; font-size: 0.95rem; font-weight: 600; color: var(--blue-700); }
+.day-card-header.colored .day-card-hours { color: inherit; opacity: 0.85; }
+.day-card-chevron { font-size: 0.7rem; color: var(--gray-400); transition: transform 0.2s; }
+.day-card-chevron.open { transform: rotate(180deg); }
+
+.day-card-body { padding: 12px 14px; background: var(--white); }
+.day-form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px; }
+
+.form-group label {
+  display: block;
+  font-size: 0.6rem;
+  font-weight: 700;
+  color: var(--gray-400);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin-bottom: 4px;
+}
+.form-group input, .form-group textarea {
+  width: 100%;
+  background: var(--gray-100);
+  border: 1.5px solid var(--gray-200);
+  border-radius: 8px;
+  padding: 9px 11px;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.9rem;
+  color: var(--text);
+  outline: none;
+  transition: border-color 0.18s;
+  -webkit-appearance: none;
+}
+.form-group input:focus, .form-group textarea:focus { border-color: var(--blue-600); background: var(--white); }
+.form-group textarea { resize: none; min-height: 52px; font-size: 0.8rem; font-family: 'Plus Jakarta Sans', sans-serif; }
+
+/* Custom time picker */
+.time-picker {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  background: var(--gray-100);
+  border: 1.5px solid var(--gray-200);
+  border-radius: 8px;
+  padding: 5px 8px;
+  transition: border-color 0.18s;
+}
+.time-picker:focus-within { border-color: var(--blue-600); background: var(--white); }
+.time-picker select {
+  background: transparent;
+  border: none;
+  padding: 5px 2px;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 1rem;
+  color: var(--text);
+  outline: none;
+  -webkit-appearance: none;
+  appearance: none;
+  text-align: center;
+  width: 40px;
+  cursor: pointer;
+}
+.time-picker select:focus { background: var(--blue-50); border-radius: 4px; }
+.time-picker-sep { font-family: 'IBM Plex Mono', monospace; font-weight: 700; font-size: 1rem; color: var(--gray-400); }
+
+/* Hours result */
+.day-hours-result {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--blue-50);
+  border: 1.5px solid var(--blue-200);
+  border-radius: 9px;
+  padding: 10px 13px;
+  margin-top: 6px;
+}
+.day-hours-val { font-family: 'IBM Plex Mono', monospace; font-size: 1.4rem; font-weight: 600; color: var(--blue-700); line-height: 1; }
+.day-hours-detail { font-size: 0.62rem; color: var(--gray-400); margin-top: 3px; }
+
+/* Pause toggle */
 .pause-toggle {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 9px;
   background: var(--gray-100);
   border: 1.5px solid var(--gray-200);
   border-radius: 8px;
@@ -258,11 +354,7 @@ body {
   transition: all 0.15s;
   margin-bottom: 8px;
 }
-.pause-toggle.active {
-  background: #fff7ed;
-  border-color: #fdba74;
-  color: #c2410c;
-}
+.pause-toggle.active { background: #fff7ed; border-color: #fdba74; color: #c2410c; }
 .toggle-dot {
   width: 28px; height: 16px;
   background: var(--gray-300);
@@ -279,23 +371,14 @@ body {
   background: white;
   border-radius: 50%;
   transition: transform 0.2s;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.2);
 }
 .pause-toggle.active .toggle-dot { background: #f97316; }
 .pause-toggle.active .toggle-dot::after { transform: translateX(12px); }
 
 /* ── CALENDAR ── */
-.cal-nav {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-bottom: 14px;
-}
-.cal-month-label {
-  font-size: 1rem;
-  font-weight: 800;
-  color: var(--text);
-  letter-spacing: -0.3px;
-}
+.cal-nav { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+.cal-month-label { font-size: 1rem; font-weight: 800; color: var(--text); letter-spacing: -0.3px; }
 .btn-nav {
   width: 34px; height: 34px;
   border-radius: 8px;
@@ -310,274 +393,30 @@ body {
 .btn-nav:active { background: var(--blue-50); }
 
 .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 3px; }
-.cal-dow {
-  text-align: center;
-  font-size: 0.6rem;
-  font-weight: 700;
-  color: var(--gray-400);
-  padding: 4px 0 8px;
-  letter-spacing: 0.5px;
-}
+.cal-dow { text-align: center; font-size: 0.58rem; font-weight: 700; color: var(--gray-400); padding: 3px 0 7px; letter-spacing: 0.5px; }
 .cal-day {
   border-radius: 8px;
   cursor: pointer;
   transition: all 0.15s;
-  position: relative;
   display: flex;
   flex-direction: column;
   align-items: center;
-  min-height: 48px;
+  min-height: 46px;
   padding: 5px 2px 4px;
   border: 1.5px solid transparent;
 }
-.cal-day:active { opacity: 0.75; }
+.cal-day:active { opacity: 0.7; }
 .cal-day.empty { cursor: default; pointer-events: none; }
-.cal-day.today { border-color: var(--blue-600); background: var(--blue-50); }
-.cal-day.selected { border-color: var(--blue-700); background: var(--blue-100); }
-.day-num {
-  font-size: 0.78rem;
-  font-weight: 700;
-  color: var(--gray-800);
-  line-height: 1;
-  margin-bottom: 3px;
-}
+.cal-day.today { border-color: var(--blue-600) !important; }
+.cal-day.selected { border-color: var(--blue-900) !important; opacity: 0.85; }
+.day-num { font-size: 0.76rem; font-weight: 700; color: var(--gray-800); line-height: 1; margin-bottom: 3px; }
 .cal-day.today .day-num { color: var(--blue-700); }
-.day-badge {
-  font-family: 'IBM Plex Mono', monospace;
-  font-size: 0.5rem;
-  font-weight: 600;
-  padding: 2px 4px;
-  border-radius: 4px;
-  text-align: center;
-  line-height: 1.2;
-  max-width: 100%;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  width: 92%;
-}
+.cal-day.has-poste { border: none; }
+.cal-day.has-poste .day-num { font-weight: 800; color: inherit; }
+.day-code { font-family: 'IBM Plex Mono', monospace; font-size: 0.5rem; font-weight: 700; opacity: 0.8; }
 
-/* ── SHIFT PANEL ── */
-.shift-panel {
-  background: var(--white);
-  border: 1px solid var(--gray-200);
-  border-radius: var(--radius);
-  padding: 16px;
-  margin-top: 12px;
-  box-shadow: var(--shadow);
-}
-.shift-panel-date {
-  font-size: 0.65rem;
-  font-weight: 700;
-  letter-spacing: 2px;
-  text-transform: uppercase;
-  color: var(--blue-600);
-  margin-bottom: 10px;
-}
-.big-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 10px 16px;
-  border-radius: 10px;
-  font-family: 'IBM Plex Mono', monospace;
-  font-size: 1.1rem;
-  font-weight: 600;
-  margin-bottom: 8px;
-}
-.shift-note { font-size: 0.8rem; color: var(--gray-600); margin-top: 8px; }
-.panel-actions { display: flex; gap: 8px; margin-top: 12px; }
-
-/* ── BUTTONS ── */
-.btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  padding: 11px 18px;
-  border-radius: var(--radius-sm);
-  font-family: 'Plus Jakarta Sans', sans-serif;
-  font-weight: 700;
-  font-size: 0.82rem;
-  cursor: pointer;
-  border: none;
-  transition: all 0.18s;
-}
-.btn-primary { background: var(--blue-700); color: var(--white); width: 100%; }
-.btn-primary:active { background: var(--blue-800); transform: scale(0.98); }
-.btn-outline { background: var(--white); border: 1.5px solid var(--gray-300); color: var(--gray-800); flex: 1; }
-.btn-danger { background: #fff0f0; border: 1.5px solid #fcc; color: #c62828; padding: 11px 14px; }
-
-/* ── SEMAINE ── */
-.week-header {
-  background: var(--white);
-  border: 1px solid var(--gray-200);
-  border-radius: var(--radius);
-  padding: 14px 16px;
-  margin-bottom: 12px;
-  box-shadow: var(--shadow);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-.week-header-left .week-label { font-size: 0.65rem; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--gray-400); }
-.week-header-left .week-range { font-size: 0.9rem; font-weight: 800; color: var(--text); margin-top: 2px; }
-.week-total-box {
-  text-align: right;
-}
-.week-total-val {
-  font-family: 'IBM Plex Mono', monospace;
-  font-size: 1.6rem;
-  font-weight: 600;
-  color: var(--blue-700);
-  line-height: 1;
-}
-.week-total-lbl { font-size: 0.6rem; color: var(--gray-400); font-weight: 700; text-transform: uppercase; letter-spacing: 1px; margin-top: 2px; }
-
-.day-card {
-  background: var(--white);
-  border: 1px solid var(--gray-200);
-  border-radius: var(--radius);
-  margin-bottom: 10px;
-  box-shadow: var(--shadow);
-  overflow: hidden;
-}
-.day-card-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 10px 14px;
-  background: var(--blue-50);
-  border-bottom: 1px solid var(--gray-200);
-  cursor: pointer;
-}
-.day-card-name {
-  font-weight: 800;
-  font-size: 0.85rem;
-  color: var(--text);
-}
-.day-card-date {
-  font-family: 'IBM Plex Mono', monospace;
-  font-size: 0.7rem;
-  color: var(--gray-400);
-  margin-left: 8px;
-}
-.day-card-poste {
-  font-family: 'IBM Plex Mono', monospace;
-  font-size: 0.7rem;
-  font-weight: 600;
-  padding: 3px 8px;
-  border-radius: 5px;
-}
-.day-card-hours {
-  font-family: 'IBM Plex Mono', monospace;
-  font-size: 0.9rem;
-  font-weight: 600;
-  color: var(--blue-700);
-}
-.day-card-body {
-  padding: 12px 14px;
-}
-.day-form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px; }
-.form-group { }
-.form-group label {
-  display: block;
-  font-size: 0.62rem;
-  font-weight: 700;
-  color: var(--gray-400);
-  letter-spacing: 1px;
-  text-transform: uppercase;
-  margin-bottom: 4px;
-}
-.form-group input, .form-group textarea, .form-group select {
-  width: 100%;
-  background: var(--gray-100);
-  border: 1.5px solid var(--gray-200);
-  border-radius: 8px;
-  padding: 9px 11px;
-  font-family: 'IBM Plex Mono', monospace;
-  font-size: 0.9rem;
-  color: var(--text);
-  outline: none;
-  transition: border-color 0.18s;
-  -webkit-appearance: none;
-}
-.form-group input:focus, .form-group textarea:focus, .form-group select:focus {
-  border-color: var(--blue-600);
-  background: var(--white);
-}
-.form-group textarea { resize: none; min-height: 52px; font-size: 0.8rem; }
-
-/* Custom time picker */
-.time-picker {
-  display: flex;
-  align-items: center;
-  gap: 4px;
-  background: var(--gray-100);
-  border: 1.5px solid var(--gray-200);
-  border-radius: 8px;
-  padding: 6px 10px;
-  transition: border-color 0.18s;
-}
-.time-picker:focus-within {
-  border-color: var(--blue-600);
-  background: var(--white);
-}
-.time-picker select {
-  background: transparent;
-  border: none;
-  border-radius: 4px;
-  padding: 4px 2px;
-  font-family: 'IBM Plex Mono', monospace;
-  font-size: 1rem;
-  color: var(--text);
-  outline: none;
-  -webkit-appearance: none;
-  appearance: none;
-  text-align: center;
-  width: 44px;
-  cursor: pointer;
-}
-.time-picker select:focus { background: var(--blue-50); border-radius: 4px; }
-.time-picker-sep {
-  font-family: 'IBM Plex Mono', monospace;
-  font-weight: 700;
-  font-size: 1rem;
-  color: var(--gray-400);
-  line-height: 1;
-  margin: 0 1px;
-}
-
-.day-hours-result {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  background: var(--blue-50);
-  border: 1.5px solid var(--blue-200);
-  border-radius: 8px;
-  padding: 10px 12px;
-  margin-top: 4px;
-}
-.day-hours-val {
-  font-family: 'IBM Plex Mono', monospace;
-  font-size: 1.2rem;
-  font-weight: 600;
-  color: var(--blue-700);
-}
-.day-hours-detail { font-size: 0.65rem; color: var(--gray-400); }
-
-.today-marker {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--blue-600);
-  display: inline-block;
-  margin-right: 6px;
-  vertical-align: middle;
-}
-
-/* ── STATS CARD ── */
-.stats-row { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; margin-bottom: 12px; }
+/* ── STATS ── */
+.stats-row { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; margin-bottom: 10px; }
 .stat-box {
   background: var(--white);
   border: 1px solid var(--gray-200);
@@ -586,8 +425,42 @@ body {
   text-align: center;
   box-shadow: var(--shadow);
 }
-.stat-val { font-family: 'IBM Plex Mono', monospace; font-size: 1.1rem; font-weight: 600; color: var(--blue-700); }
-.stat-lbl { font-size: 0.58rem; font-weight: 700; color: var(--gray-400); text-transform: uppercase; letter-spacing: 0.8px; margin-top: 3px; }
+.stat-val { font-family: 'IBM Plex Mono', monospace; font-size: 1.2rem; font-weight: 600; color: var(--blue-700); }
+.stat-lbl { font-size: 0.56rem; font-weight: 700; color: var(--gray-400); text-transform: uppercase; letter-spacing: 0.8px; margin-top: 3px; }
+
+/* ── SHIFT PANEL ── */
+.shift-panel {
+  background: var(--white);
+  border: 1px solid var(--gray-200);
+  border-radius: var(--radius);
+  padding: 14px;
+  margin-top: 10px;
+  box-shadow: var(--shadow);
+}
+.shift-panel-date { font-size: 0.62rem; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--blue-600); margin-bottom: 10px; }
+.big-badge {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 10px 16px; border-radius: 10px;
+  font-family: 'IBM Plex Mono', monospace; font-size: 1.1rem; font-weight: 700;
+  margin-bottom: 6px;
+}
+.shift-note { font-size: 0.8rem; color: var(--gray-600); margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--gray-200); }
+.panel-actions { display: flex; gap: 8px; margin-top: 12px; }
+
+/* ── BUTTONS ── */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  padding: 11px 18px;
+  border-radius: var(--radius-sm);
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 700; font-size: 0.82rem;
+  cursor: pointer; border: none;
+  transition: all 0.18s;
+}
+.btn-primary { background: var(--blue-700); color: var(--white); width: 100%; }
+.btn-primary:active { background: var(--blue-800); transform: scale(0.98); }
+.btn-outline { background: var(--white); border: 1.5px solid var(--gray-300); color: var(--gray-800); flex: 1; }
+.btn-danger { background: #fff0f0; border: 1.5px solid #fcc; color: #c62828; padding: 11px 14px; }
 
 /* ── MODAL ── */
 .modal-overlay {
@@ -595,85 +468,55 @@ body {
   background: rgba(28,43,58,0.55);
   backdrop-filter: blur(4px);
   z-index: 200;
-  display: none;
-  align-items: flex-end;
-  justify-content: center;
+  display: none; align-items: flex-end; justify-content: center;
 }
 .modal-overlay.open { display: flex; }
 .modal {
   background: var(--white);
   border-radius: 20px 20px 0 0;
-  width: 100%;
-  max-width: 520px;
+  width: 100%; max-width: 520px;
   max-height: 88dvh;
-  display: flex;
-  flex-direction: column;
+  display: flex; flex-direction: column;
   box-shadow: 0 -8px 40px rgba(26,95,173,0.18);
 }
-.modal-scroll {
-  overflow-y: auto;
-  -webkit-overflow-scrolling: touch;
-  padding: 20px 18px 8px;
-  flex: 1;
-}
-.modal-footer {
-  padding: 12px 18px 32px;
-  border-top: 1px solid var(--gray-200);
-  background: var(--white);
-  border-radius: 0 0 0 0;
-}
-.modal-handle {
-  width: 38px; height: 4px;
-  background: var(--gray-200);
-  border-radius: 2px;
-  margin: 16px auto 18px;
-  flex-shrink: 0;
-}
-.modal-title { font-size: 1rem; font-weight: 800; margin-bottom: 16px; color: var(--text); }
-.modal-date-label { font-size: 0.65rem; font-weight: 700; letter-spacing: 1.5px; color: var(--blue-600); text-transform: uppercase; margin-bottom: 14px; }
+.modal-scroll { overflow-y: auto; -webkit-overflow-scrolling: touch; padding: 0 16px 8px; flex: 1; }
+.modal-footer { padding: 10px 16px 30px; border-top: 1px solid var(--gray-200); background: var(--white); }
+.modal-handle { width: 38px; height: 4px; background: var(--gray-200); border-radius: 2px; margin: 14px auto 16px; flex-shrink: 0; }
+.modal-title { font-size: 1rem; font-weight: 800; margin-bottom: 4px; color: var(--text); }
+.modal-date-label { font-size: 0.62rem; font-weight: 700; letter-spacing: 1.5px; color: var(--blue-600); text-transform: uppercase; margin-bottom: 14px; }
 
 /* ── INSTALL BAR ── */
 .install-bar {
-  display: none;
-  align-items: center;
-  gap: 10px;
+  display: none; align-items: center; gap: 10px;
   padding: 9px 16px;
-  background: var(--blue-50);
-  border-bottom: 1px solid var(--blue-200);
-  font-size: 0.72rem;
-  color: var(--blue-800);
-  font-weight: 600;
+  background: var(--blue-50); border-bottom: 1px solid var(--blue-200);
+  font-size: 0.72rem; color: var(--blue-800); font-weight: 600;
 }
 .install-bar.visible { display: flex; }
 .install-bar button {
-  margin-left: auto;
-  padding: 6px 14px;
-  background: var(--blue-700);
-  color: var(--white);
-  border: none;
-  border-radius: 7px;
-  font-family: 'Plus Jakarta Sans', sans-serif;
-  font-weight: 700;
-  font-size: 0.72rem;
-  cursor: pointer;
-  white-space: nowrap;
+  margin-left: auto; padding: 6px 14px;
+  background: var(--blue-700); color: var(--white);
+  border: none; border-radius: 7px;
+  font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 700; font-size: 0.72rem; cursor: pointer; white-space: nowrap;
 }
 
-/* scrollbar */
-::-webkit-scrollbar { width: 4px; }
+.divider { height: 1px; background: var(--gray-200); margin: 12px 0; }
+.empty-state { text-align: center; padding: 28px; color: var(--gray-400); font-size: 0.82rem; }
+.empty-icon { font-size: 2.2rem; margin-bottom: 8px; opacity: 0.45; }
+
+::-webkit-scrollbar { width: 3px; }
 ::-webkit-scrollbar-track { background: transparent; }
 ::-webkit-scrollbar-thumb { background: var(--gray-300); border-radius: 2px; }
 
-.divider { height: 1px; background: var(--gray-200); margin: 14px 0; }
-.empty-state { text-align: center; padding: 28px; color: var(--gray-400); font-size: 0.82rem; }
-.empty-icon { font-size: 2.2rem; margin-bottom: 8px; opacity: 0.5; }
+/* Animations */
+@keyframes fadeSlideUp { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:translateY(0); } }
+.day-card { animation: fadeSlideUp 0.22s ease both; }
 </style>
 </head>
 <body>
 
-<!-- INSTALL -->
 <div class="install-bar" id="installBar">
-  <span>📲 Installer l'application sur ton téléphone</span>
+  <span>📲 Installer l'application</span>
   <button id="installBtn">Installer</button>
 </div>
 
@@ -681,21 +524,25 @@ body {
 <div class="header">
   <div class="header-top">
     <div class="header-logo">
-      <div class="header-cross">
-        <svg viewBox="0 0 20 20" fill="none">
-          <rect x="7" y="1" width="6" height="18" rx="2" fill="#1a5fad"/>
-          <rect x="1" y="7" width="18" height="6" rx="2" fill="#1a5fad"/>
-        </svg>
-      </div>
+      <div class="header-icon">G</div>
       <div>
         <div class="header-title">Calendrier Godet</div>
-        <div class="header-sub">AMBULANCES GODET</div>
+        <div class="header-sub">Ambulances Godet</div>
       </div>
     </div>
-    <div class="header-info">
+    <div class="header-right">
       <div class="header-date" id="headerDate"></div>
-      <div class="header-week" id="headerWeek"></div>
+      <div class="header-week-badge" id="headerWeek"></div>
     </div>
+  </div>
+  <div class="week-progress-bar" id="weekProgressBar">
+    <div class="wpb-day" id="wpb-0"></div>
+    <div class="wpb-day" id="wpb-1"></div>
+    <div class="wpb-day" id="wpb-2"></div>
+    <div class="wpb-day" id="wpb-3"></div>
+    <div class="wpb-day" id="wpb-4"></div>
+    <div class="wpb-day" id="wpb-5"></div>
+    <div class="wpb-day" id="wpb-6"></div>
   </div>
 </div>
 
@@ -706,28 +553,30 @@ body {
   <button class="tab" onclick="switchTab('historique')">Historique</button>
 </div>
 
-<!-- CONTENT -->
 <div class="content">
 
-<!-- ════════ SEMAINE ════════ -->
+<!-- ════ SEMAINE ════ -->
 <div class="page active" id="page-semaine">
 
-  <div class="week-header">
-    <div class="week-header-left">
-      <div class="week-label">Semaine en cours</div>
-      <div class="week-range" id="weekRange"></div>
+  <div class="week-nav">
+    <button class="btn-nav" onclick="weekPrev()">‹</button>
+    <div class="week-nav-center">
+      <div class="week-nav-label">Semaine</div>
+      <div class="week-nav-range" id="weekRange"></div>
+      <div class="week-nav-badge" id="weekBadge"></div>
     </div>
-    <div class="week-total-box">
+    <div class="week-total-pill">
       <div class="week-total-val" id="weekTotal">0h00</div>
-      <div class="week-total-lbl">Total semaine</div>
+      <div class="week-total-lbl">Total</div>
     </div>
+    <button class="btn-nav" onclick="weekNext()">›</button>
   </div>
 
   <div id="weekDays"></div>
 
 </div>
 
-<!-- ════════ PLANNING ════════ -->
+<!-- ════ PLANNING ════ -->
 <div class="page" id="page-planning">
 
   <div class="cal-nav">
@@ -738,32 +587,39 @@ body {
 
   <div class="stats-row">
     <div class="stat-box"><div class="stat-val" id="statJours">0</div><div class="stat-lbl">Jours Travaillés</div></div>
-    <div class="stat-box"><div class="stat-val" id="statHeures">0h</div><div class="stat-lbl">Heures</div></div>
-    <div class="stat-box"><div class="stat-val" id="statOff">0</div><div class="stat-lbl">Repos/Congé</div></div>
+    <div class="stat-box"><div class="stat-val" id="statHeures">—</div><div class="stat-lbl">Heures saisies</div></div>
+    <div class="stat-box"><div class="stat-val" id="statOff">0</div><div class="stat-lbl">Repos / Congé</div></div>
   </div>
 
-  <div class="card" style="padding:12px">
+  <div class="card" style="padding:10px">
     <div class="cal-grid" id="calGrid"></div>
   </div>
 
   <div id="shiftPanel" style="display:none"></div>
 
-  <button class="btn btn-primary" style="margin-top:10px" onclick="openShiftModal(null)">+ Ajouter / modifier un poste</button>
+  <button class="btn btn-primary" style="margin-top:8px" onclick="openShiftModal(null)">+ Ajouter / modifier un poste</button>
 
 </div>
 
-<!-- ════════ HISTORIQUE ════════ -->
+<!-- ════ HISTORIQUE ════ -->
 <div class="page" id="page-historique">
   <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px">
     <div class="section-label" style="margin:0">Semaines enregistrées</div>
-    <button class="btn btn-danger" style="font-size:0.7rem;padding:6px 10px" onclick="clearAll()">Tout effacer</button>
+    <button class="btn btn-danger" style="font-size:0.7rem;padding:6px 10px" onclick="showClearConfirm()">Tout effacer</button>
+  </div>
+  <div id="clearConfirm" style="display:none;background:#fff0f0;border:1.5px solid #fcc;border-radius:10px;padding:12px 14px;margin-bottom:12px;">
+    <div style="font-size:0.82rem;font-weight:700;color:#c62828;margin-bottom:10px">⚠️ Effacer tout l'historique ?</div>
+    <div style="display:flex;gap:8px">
+      <button class="btn btn-outline" style="flex:1;font-size:0.78rem" onclick="hideClearConfirm()">Annuler</button>
+      <button class="btn" style="flex:1;font-size:0.78rem;background:#c62828;color:white" onclick="confirmClearAll()">Oui, tout effacer</button>
+    </div>
   </div>
   <div id="histList"></div>
 </div>
 
 </div><!-- end content -->
 
-<!-- ════════ MODAL POSTE ════════ -->
+<!-- ════ MODAL POSTE ════ -->
 <div class="modal-overlay" id="shiftModal">
   <div class="modal">
     <div class="modal-handle"></div>
@@ -789,7 +645,7 @@ body {
 
       <div class="form-group" style="margin-bottom:8px">
         <label>Note (facultatif)</label>
-        <textarea id="shiftNote" placeholder="Lieu, infos…" style="height:52px"></textarea>
+        <textarea id="shiftNote" placeholder="Lieu, infos…" style="height:48px"></textarea>
       </div>
     </div>
     <div class="modal-footer">
@@ -803,27 +659,26 @@ body {
 
 <script>
 // ══════════════════════════════════════════════
-// DÉFINITION DES POSTES
+// POSTES
 // ══════════════════════════════════════════════
 const POSTES = {
-  AM1:      { label:'Matin',      cat:'matin',   cls:'p-matin'   },
-  AM2:      { label:'Matin',      cat:'matin',   cls:'p-matin'   },
-  AP1:      { label:'Après-midi', cat:'apmidi',  cls:'p-apmidi'  },
-  AP2:      { label:'Après-midi', cat:'apmidi',  cls:'p-apmidi'  },
-  TA:       { label:'Journée',    cat:'jour',    cls:'p-jour'    },
-  '9/17':   { label:'Journée',    cat:'jour',    cls:'p-jour'    },
-  MAV1:     { label:'Matin VSL',  cat:'matin',   cls:'p-matin-v' },
-  MAV2:     { label:'Matin VSL',  cat:'matin',   cls:'p-matin-v' },
-  APV1:     { label:'AM VSL',     cat:'apmidi',  cls:'p-apmidi-v'},
-  APV2:     { label:'AM VSL',     cat:'apmidi',  cls:'p-apmidi-v'},
-  PW:       { label:'Week-end',   cat:'we',      cls:'p-we'      },
-  '10/22':  { label:'Week-end',   cat:'we',      cls:'p-we'      },
-  'SN 20/6':{ label:'Nuit',       cat:'nuit',    cls:'p-nuit'    },
-  REPOS:    { label:'Repos',      cat:'off',     cls:'p-off'     },
-  RTT:      { label:'RTT',        cat:'off',     cls:'p-off'     },
-  'CONGÉ':  { label:'Congé',      cat:'conge',   cls:'p-conge'   },
+  AM1:      { label:'Matin',      cat:'matin',  cls:'p-matin'   },
+  AM2:      { label:'Matin',      cat:'matin',  cls:'p-matin'   },
+  AP1:      { label:'Après-midi', cat:'apmidi', cls:'p-apmidi'  },
+  AP2:      { label:'Après-midi', cat:'apmidi', cls:'p-apmidi'  },
+  TA:       { label:'Journée',    cat:'jour',   cls:'p-jour'    },
+  '9/17':   { label:'Journée',    cat:'jour',   cls:'p-jour'    },
+  MAV1:     { label:'Matin VSL',  cat:'matin',  cls:'p-matin-v' },
+  MAV2:     { label:'Matin VSL',  cat:'matin',  cls:'p-matin-v' },
+  APV1:     { label:'AM VSL',     cat:'apmidi', cls:'p-apmidi-v'},
+  APV2:     { label:'AM VSL',     cat:'apmidi', cls:'p-apmidi-v'},
+  PW:       { label:'Week-end',   cat:'we',     cls:'p-we'      },
+  '10/22':  { label:'Week-end',   cat:'we',     cls:'p-we'      },
+  'SN 20/6':{ label:'Nuit',       cat:'nuit',   cls:'p-nuit'    },
+  REPOS:    { label:'Repos',      cat:'off',    cls:'p-off'     },
+  RTT:      { label:'RTT',        cat:'off',    cls:'p-off'     },
+  'CONGÉ':  { label:'Congé',      cat:'conge',  cls:'p-conge'   },
 };
-
 const GROUPES = {
   matin:  ['AM1','AM2','MAV1','MAV2'],
   apmidi: ['AP1','AP2','APV1','APV2'],
@@ -836,60 +691,49 @@ const GROUPES = {
 // DATA
 // ══════════════════════════════════════════════
 let planning = JSON.parse(localStorage.getItem('gcal_planning') || '{}');
-let weekData  = JSON.parse(localStorage.getItem('gcal_week') || '{}');
+let weekData  = JSON.parse(localStorage.getItem('gcal_week')    || '{}');
+let openDays  = new Set();
 
 // ══════════════════════════════════════════════
 // UTILS
 // ══════════════════════════════════════════════
-const DAYS_FR  = ['Dimanche','Lundi','Mardi','Mercredi','Jeudi','Vendredi','Samedi'];
-const MONTHS_FR= ['Janvier','Février','Mars','Avril','Mai','Juin','Juillet','Août','Septembre','Octobre','Novembre','Décembre'];
-const MONTHS_SH= ['Jan','Fév','Mar','Avr','Mai','Jun','Jul','Aoû','Sep','Oct','Nov','Déc'];
+const DAYS_FR   = ['Dimanche','Lundi','Mardi','Mercredi','Jeudi','Vendredi','Samedi'];
+const DAYS_SH   = ['Dim','Lun','Mar','Mer','Jeu','Ven','Sam'];
+const MONTHS_FR = ['Janvier','Février','Mars','Avril','Mai','Juin','Juillet','Août','Septembre','Octobre','Novembre','Décembre'];
+const MONTHS_SH = ['Jan','Fév','Mar','Avr','Mai','Jun','Jul','Aoû','Sep','Oct','Nov','Déc'];
 
-function toMins(t) {
-  if (!t) return 0;
-  const [h,m] = t.split(':').map(Number);
-  return h*60+m;
-}
-function minsToHHMM(m) {
-  if (!m || m <= 0) return '0h00';
-  const h = Math.floor(m/60), mn = m%60;
-  return `${h}h${String(mn).padStart(2,'0')}`;
-}
-function getISOWeek(d) {
-  const dt = new Date(d);
-  dt.setHours(0,0,0,0);
-  dt.setDate(dt.getDate()+4-(dt.getDay()||7));
-  const y = new Date(dt.getFullYear(),0,1);
-  return Math.ceil(((dt-y)/86400000+1)/7);
-}
-function dateStr(d) {
-  return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
-}
-function getMondayOf(d) {
-  const dt = new Date(d);
-  const day = dt.getDay() || 7;
-  dt.setDate(dt.getDate()-day+1);
-  return dt;
-}
-function addDays(d, n) {
-  const r = new Date(d); r.setDate(r.getDate()+n); return r;
-}
+function toMins(t){ if(!t)return 0; const[h,m]=t.split(':').map(Number); return h*60+m; }
+function minsToHHMM(m){ if(!m||m<=0)return'0h00'; return`${Math.floor(m/60)}h${String(m%60).padStart(2,'0')}`; }
+function getISOWeek(d){ const dt=new Date(d); dt.setHours(0,0,0,0); dt.setDate(dt.getDate()+4-(dt.getDay()||7)); const y=new Date(dt.getFullYear(),0,1); return Math.ceil(((dt-y)/86400000+1)/7); }
+function dateStr(d){ return`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`; }
+function getMondayOf(d){ const dt=new Date(d); const day=dt.getDay()||7; dt.setDate(dt.getDate()-day+1); return dt; }
+function addDays(d,n){ const r=new Date(d); r.setDate(r.getDate()+n); return r; }
 
 // ══════════════════════════════════════════════
 // INIT
 // ══════════════════════════════════════════════
-const today = new Date();
+const today    = new Date();
 const todayStr = dateStr(today);
+
+// Current week being viewed (offset from today's week)
+let weekOffset = 0;
 
 document.getElementById('headerDate').textContent =
   `${DAYS_FR[today.getDay()]} ${today.getDate()} ${MONTHS_FR[today.getMonth()]} ${today.getFullYear()}`;
-document.getElementById('headerWeek').textContent =
-  `Semaine ${getISOWeek(today)}`;
+document.getElementById('headerWeek').textContent = `Semaine ${getISOWeek(today)}`;
+
+// Week progress bar
+const dayOfWeek = today.getDay() === 0 ? 6 : today.getDay() - 1; // 0=Mon
+for(let i=0;i<7;i++){
+  const el = document.getElementById(`wpb-${i}`);
+  if(i < dayOfWeek) el.classList.add('done');
+  else if(i === dayOfWeek) el.classList.add('today');
+}
 
 let calYear  = today.getFullYear();
 let calMonth = today.getMonth();
 let selectedDay = null;
-let modalDate = null;
+let modalDate   = null;
 let selectedPosteCode = null;
 let deferredPrompt = null;
 
@@ -901,445 +745,404 @@ renderHistory();
 // ══════════════════════════════════════════════
 // TABS
 // ══════════════════════════════════════════════
-function switchTab(name) {
-  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
-  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+function switchTab(name){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
   document.getElementById('page-'+name).classList.add('active');
-  const idx = ['semaine','planning','historique'].indexOf(name);
-  document.querySelectorAll('.tab')[idx].classList.add('active');
-  if (name==='historique') renderHistory();
+  ['semaine','planning','historique'].forEach((n,i)=>{ if(n===name) document.querySelectorAll('.tab')[i].classList.add('active'); });
+  if(name==='historique') renderHistory();
 }
 
 // ══════════════════════════════════════════════
-// POSTE GRIDS (modal)
+// POSTE GRIDS
 // ══════════════════════════════════════════════
-function buildPosteGrids() {
-  const map = {
-    matin:'pg-matin', apmidi:'pg-apmidi', jour:'pg-jour',
-    wenuit:'pg-wenuit', off:'pg-off'
-  };
-  Object.entries(map).forEach(([cat, elId]) => {
-    const el = document.getElementById(elId);
-    if (!el) return;
-    const codes = GROUPES[cat] || [];
-    el.innerHTML = codes.map(code => {
-      const p = POSTES[code];
-      return `<div class="poste-chip ${p.cls}" data-code="${code}" onclick="selectPoste('${code}',this)">
+function buildPosteGrids(){
+  const map={matin:'pg-matin',apmidi:'pg-apmidi',jour:'pg-jour',wenuit:'pg-wenuit',off:'pg-off'};
+  Object.entries(map).forEach(([cat,elId])=>{
+    const el=document.getElementById(elId); if(!el)return;
+    el.innerHTML=(GROUPES[cat]||[]).map(code=>{
+      const p=POSTES[code];
+      return`<div class="poste-chip ${p.cls}" data-code="${code}" onclick="selectPoste('${code}',this)">
         <span class="poste-code">${code}</span>
         <span class="poste-label">${p.label}</span>
       </div>`;
     }).join('');
   });
 }
-
-function selectPoste(code, el) {
-  selectedPosteCode = code;
-  document.querySelectorAll('.poste-chip').forEach(c => c.classList.remove('selected'));
+function selectPoste(code,el){
+  selectedPosteCode=code;
+  document.querySelectorAll('.poste-chip').forEach(c=>c.classList.remove('selected'));
   el.classList.add('selected');
 }
 
 // ══════════════════════════════════════════════
-// CALENDAR
+// TIME PICKER
 // ══════════════════════════════════════════════
-function renderCalendar() {
-  document.getElementById('calLabel').textContent =
-    `${MONTHS_FR[calMonth]} ${calYear}`;
-
-  const grid = document.getElementById('calGrid');
-  grid.innerHTML = '';
-
-  ['L','M','M','J','V','S','D'].forEach(d => {
-    const el = document.createElement('div');
-    el.className = 'cal-dow';
-    el.textContent = d;
-    grid.appendChild(el);
-  });
-
-  const firstDay = new Date(calYear,calMonth,1).getDay();
-  const offset = firstDay===0 ? 6 : firstDay-1;
-  const daysInMonth = new Date(calYear,calMonth+1,0).getDate();
-
-  for (let i=0;i<offset;i++) {
-    const el = document.createElement('div');
-    el.className='cal-day empty';
-    grid.appendChild(el);
-  }
-
-  for (let d=1;d<=daysInMonth;d++) {
-    const ds = `${calYear}-${String(calMonth+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
-    const el = document.createElement('div');
-    el.className = 'cal-day';
-    if (ds===todayStr) el.classList.add('today');
-    if (ds===selectedDay) el.classList.add('selected');
-
-    const sh = planning[ds];
-    if (sh) {
-      const p = POSTES[sh.code];
-      el.classList.add('has-poste', p.cls);
-      el.innerHTML = `<span class="day-num">${d}</span><span style="font-family:'IBM Plex Mono',monospace;font-size:0.52rem;font-weight:700;opacity:0.85">${sh.code}</span>`;
-    } else {
-      el.innerHTML = `<span class="day-num">${d}</span>`;
-    }
-    el.onclick = () => selectCalDay(ds);
-    grid.appendChild(el);
-  }
-
-  updateCalStats();
-}
-
-function calPrev() {
-  calMonth--; if(calMonth<0){calMonth=11;calYear--;}
-  selectedDay=null;
-  document.getElementById('shiftPanel').style.display='none';
-  renderCalendar();
-}
-function calNext() {
-  calMonth++; if(calMonth>11){calMonth=0;calYear++;}
-  selectedDay=null;
-  document.getElementById('shiftPanel').style.display='none';
-  renderCalendar();
-}
-
-function selectCalDay(ds) {
-  selectedDay = ds;
-  renderCalendar();
-  showShiftPanel(ds);
-}
-
-function showShiftPanel(ds) {
-  const el = document.getElementById('shiftPanel');
-  const [y,mo,d] = ds.split('-');
-  const dt = new Date(+y,+mo-1,+d);
-  const label = `${DAYS_FR[dt.getDay()]} ${d} ${MONTHS_FR[+mo-1]} ${y}`;
-
-  const sh = planning[ds];
-  let html = `<div class="shift-panel"><div class="shift-panel-date">${label}</div>`;
-
-  if (!sh) {
-    html += `<div style="color:var(--gray-400);font-size:0.82rem;margin-bottom:12px">Aucun poste enregistré.</div>`;
-  } else {
-    const p = POSTES[sh.code];
-    html += `<div class="big-badge ${p.cls}">${sh.code} <span style="font-size:0.75rem;opacity:0.8">— ${p.label}</span></div>`;
-    if (sh.note) html += `<div class="shift-note">📝 ${sh.note}</div>`;
-  }
-
-  html += `<div class="panel-actions">
-    <button class="btn btn-outline" onclick="openShiftModal('${ds}')">✎ Modifier</button>
-    ${sh ? `<button class="btn btn-danger" onclick="deleteShift('${ds}')">🗑</button>` : ''}
-  </div></div>`;
-
-  el.innerHTML = html;
-  el.style.display = 'block';
-}
-
-function deleteShift(ds) {
-  if (!confirm('Supprimer ce poste ?')) return;
-  delete planning[ds];
-  localStorage.setItem('gcal_planning', JSON.stringify(planning));
-  document.getElementById('shiftPanel').style.display='none';
-  selectedDay=null;
-  renderCalendar();
-}
-
-function updateCalStats() {
-  const prefix = `${calYear}-${String(calMonth+1).padStart(2,'0')}`;
-  let jours=0, off=0;
-  Object.keys(planning).forEach(ds => {
-    if (!ds.startsWith(prefix)) return;
-    const sh = planning[ds];
-    const p  = POSTES[sh.code];
-    if (p.cat==='off'||p.cat==='conge') { off++; return; }
-    jours++;
-  });
-  document.getElementById('statJours').textContent = jours;
-  document.getElementById('statHeures').textContent = '—';
-  document.getElementById('statOff').textContent = off;
-}
-
-// ══════════════════════════════════════════════
-// MODAL SHIFT
-// ══════════════════════════════════════════════
-function openShiftModal(ds) {
-  modalDate = ds || selectedDay || todayStr;
-  selectedPosteCode = null;
-
-  const [y,mo,d] = modalDate.split('-');
-  const dt = new Date(+y,+mo-1,+d);
-  document.getElementById('modalDateLabel').textContent =
-    `${DAYS_FR[dt.getDay()]} ${d} ${MONTHS_FR[+mo-1]} ${y}`;
-
-  document.querySelectorAll('.poste-chip').forEach(c => c.classList.remove('selected'));
-  document.getElementById('shiftNote').value = '';
-
-  const existing = planning[modalDate];
-  if (existing) {
-    selectedPosteCode = existing.code;
-    document.getElementById('shiftNote').value = existing.note || '';
-    document.querySelectorAll(`.poste-chip[data-code="${existing.code}"]`).forEach(c => c.classList.add('selected'));
-  }
-
-  document.getElementById('shiftModal').classList.add('open');
-}
-
-function closeShiftModal() {
-  document.getElementById('shiftModal').classList.remove('open');
-}
-
-function confirmShift() {
-  if (!selectedPosteCode) { alert('Choisis un poste !'); return; }
-  const note = document.getElementById('shiftNote').value;
-  planning[modalDate] = { code: selectedPosteCode, note };
-  localStorage.setItem('gcal_planning', JSON.stringify(planning));
-  closeShiftModal();
-  renderCalendar();
-  if (selectedDay === modalDate) showShiftPanel(modalDate);
-  renderWeek();
-}
-
-// ══════════════════════════════════════════════
-// TIME PICKER HELPER
-// ══════════════════════════════════════════════
-function timePicker(ds, field, val) {
-  const hours   = Array.from({length:24},(_,i)=>String(i).padStart(2,'0'));
-  const minutes = ['00','05','10','15','20','25','30','35','40','45','50','55'];
-  const [hVal, mVal] = val ? val.split(':') : ['',''];
-
-  const hOpts = hours.map(h =>
-    `<option value="${h}" ${h===hVal?'selected':''}>${h}</option>`
-  ).join('');
-  const mOpts = minutes.map(m =>
-    `<option value="${m}" ${m===mVal?'selected':''}>${m}</option>`
-  ).join('');
-
-  return `<div class="time-picker">
-    <select onchange="updateTimePicker('${ds}','${field}',this,'h')" aria-label="Heure">
-      <option value="">hh</option>
-      ${hOpts}
-    </select>
+function timePicker(ds,field,val){
+  const hours=Array.from({length:24},(_,i)=>String(i).padStart(2,'0'));
+  const mins=['00','05','10','15','20','25','30','35','40','45','50','55'];
+  const[hVal,mVal]=val?val.split(':'):['',''];
+  const hOpts=hours.map(h=>`<option value="${h}"${h===hVal?' selected':''}>${h}</option>`).join('');
+  const mOpts=mins.map(m=>`<option value="${m}"${m===mVal?' selected':''}>${m}</option>`).join('');
+  return`<div class="time-picker">
+    <select onchange="updateTimePicker('${ds}','${field}',this)" aria-label="Heure"><option value="">hh</option>${hOpts}</select>
     <span class="time-picker-sep">:</span>
-    <select onchange="updateTimePicker('${ds}','${field}',this,'m')" aria-label="Minutes">
-      <option value="">mm</option>
-      ${mOpts}
-    </select>
+    <select onchange="updateTimePicker('${ds}','${field}',this)" aria-label="Min"><option value="">mm</option>${mOpts}</select>
   </div>`;
 }
-
-function updateTimePicker(ds, field, changedEl, part) {
-  // Find sibling select
-  const wrapper = changedEl.closest('.time-picker');
-  const selects = wrapper.querySelectorAll('select');
-  const hSel = selects[0].value;
-  const mSel = selects[1].value;
-  if (hSel && mSel) {
-    saveWeekDay(ds, field, `${hSel}:${mSel}`);
-  }
+function updateTimePicker(ds,field,el){
+  const w=el.closest('.time-picker');
+  const s=w.querySelectorAll('select');
+  if(s[0].value&&s[1].value) saveWeekDay(ds,field,`${s[0].value}:${s[1].value}`);
 }
 
 // ══════════════════════════════════════════════
-// SEMAINE
+// WEEK NAVIGATION
 // ══════════════════════════════════════════════
-function renderWeek() {
-  const monday = getMondayOf(today);
-  const weekNum = getISOWeek(today);
+function weekPrev(){ weekOffset--; renderWeek(); }
+function weekNext(){ weekOffset++; renderWeek(); }
 
-  const from = `${monday.getDate()} ${MONTHS_SH[monday.getMonth()]}`;
-  const sun  = addDays(monday, 6);
-  const to   = `${sun.getDate()} ${MONTHS_SH[sun.getMonth()]} ${sun.getFullYear()}`;
-  document.getElementById('weekRange').textContent = `${from} – ${to} · S${weekNum}`;
+function getViewedMonday(){
+  const base = getMondayOf(today);
+  return addDays(base, weekOffset * 7);
+}
+
+function renderWeek(){
+  const monday  = getViewedMonday();
+  const weekNum = getISOWeek(monday);
+  const sunday  = addDays(monday,6);
+  const isCurrentWeek = weekOffset === 0;
+
+  const fromStr = `${monday.getDate()} ${MONTHS_SH[monday.getMonth()]}`;
+  const toStr   = `${sunday.getDate()} ${MONTHS_SH[sunday.getMonth()]} ${sunday.getFullYear()}`;
+  document.getElementById('weekRange').textContent = `${fromStr} – ${toStr}`;
+  document.getElementById('weekBadge').textContent = `Semaine ${weekNum}${isCurrentWeek?' · En cours':''}`;
 
   const container = document.getElementById('weekDays');
   container.innerHTML = '';
-
   let totalMins = 0;
 
-  for (let i=0; i<7; i++) {
-    const day = addDays(monday, i);
-    const ds  = dateStr(day);
-    const isToday = ds === todayStr;
+  for(let i=0;i<7;i++){
+    const day     = addDays(monday,i);
+    const ds      = dateStr(day);
+    const isToday = ds===todayStr;
     const dayName = DAYS_FR[day.getDay()];
     const dayLabel= `${day.getDate()} ${MONTHS_SH[day.getMonth()]}`;
 
     const sh = planning[ds];
     const p  = sh ? POSTES[sh.code] : null;
-
     const wd = weekData[ds] || {};
-    const startVal  = wd.start  || '';
-    const endVal    = wd.end    || '';
-    const psVal     = wd.pstart || '';
-    const peVal     = wd.pend   || '';
-    const placeVal  = wd.place  || '';
-    const pauseDeducted = wd.pauseDeducted !== false; // true by default
 
-    // Calcul heures
+    const startVal       = wd.start  || '';
+    const endVal         = wd.end    || '';
+    const psVal          = wd.pstart || '';
+    const peVal          = wd.pend   || '';
+    const placeVal       = wd.place  || '';
+    const pauseDeducted  = wd.pauseDeducted !== false;
+
     let workedMins = 0;
-    if (startVal && endVal) {
-      let dur = toMins(endVal)-toMins(startVal);
-      if (dur < 0) dur += 24*60;
-      if (pauseDeducted && psVal && peVal) {
-        let pd = toMins(peVal)-toMins(psVal);
-        if (pd<0) pd += 24*60;
-        dur = Math.max(0, dur-pd);
-      }
-      workedMins = dur;
+    if(startVal&&endVal){
+      let dur=toMins(endVal)-toMins(startVal);
+      if(dur<0) dur+=24*60;
+      if(pauseDeducted&&psVal&&peVal){ let pd=toMins(peVal)-toMins(psVal); if(pd<0)pd+=24*60; dur=Math.max(0,dur-pd); }
+      workedMins=dur;
     }
-    totalMins += workedMins;
+    totalMins+=workedMins;
 
-    let posteBadge = '';
-    if (sh) posteBadge = `<span class="day-card-poste ${p.cls}">${sh.code}</span>`;
+    // Header color from poste
+    const headerStyle = p ? `background:${getCssVar(p.cls)};` : '';
+    const headerCls   = p ? 'day-card-header colored' : 'day-card-header';
+    const hoursDisplay= workedMins>0 ? minsToHHMM(workedMins) : '—';
+    const toggleCls   = pauseDeducted ? 'active' : '';
+    const toggleLbl   = pauseDeducted ? 'Pause déduite du total' : 'Pause non déduite';
 
-    const hoursDisplay = workedMins > 0 ? minsToHHMM(workedMins) : '—';
-    const toggleClass = pauseDeducted ? 'active' : '';
-    const toggleLabel = pauseDeducted ? 'Pause déduite du total' : 'Pause non déduite';
-
-    container.innerHTML += `
-    <div class="day-card">
-      <div class="day-card-header" onclick="toggleDay('${ds}')">
-        <div style="display:flex;align-items:center;gap:6px">
-          ${isToday ? '<span class="today-marker"></span>' : ''}
-          <span class="day-card-name">${dayName}</span>
-          <span class="day-card-date">${dayLabel}</span>
-          ${posteBadge}
+    const card = document.createElement('div');
+    card.className = 'day-card';
+    card.style.animationDelay = `${i*0.04}s`;
+    card.innerHTML = `
+      <div class="${headerCls}" style="${headerStyle}" onclick="toggleDay('${ds}')">
+        <div class="day-card-left">
+          ${isToday?'<span class="today-dot"></span>':''}
+          <div>
+            <div class="day-card-name">${dayName}</div>
+            <div class="day-card-date">${dayLabel}</div>
+          </div>
+          ${sh?`<span class="day-card-poste ${p.cls}">${sh.code}</span>`:''}
         </div>
-        <span class="day-card-hours">${hoursDisplay}</span>
+        <div class="day-card-right">
+          <span class="day-card-hours">${hoursDisplay}</span>
+          <span class="day-card-chevron" id="chev-${ds}">▾</span>
+        </div>
       </div>
-      <div class="day-card-body" id="body-${ds}">
+      <div class="day-card-body" id="body-${ds}" style="display:none">
         <div class="day-form-grid">
-          <div class="form-group">
-            <label>Début journée</label>
-            ${timePicker(ds,'start',startVal)}
-          </div>
-          <div class="form-group">
-            <label>Fin journée</label>
-            ${timePicker(ds,'end',endVal)}
-          </div>
-          <div class="form-group">
-            <label>Début pause</label>
-            ${timePicker(ds,'pstart',psVal)}
-          </div>
-          <div class="form-group">
-            <label>Fin pause</label>
-            ${timePicker(ds,'pend',peVal)}
-          </div>
+          <div class="form-group"><label>Début journée</label>${timePicker(ds,'start',startVal)}</div>
+          <div class="form-group"><label>Fin journée</label>${timePicker(ds,'end',endVal)}</div>
+          <div class="form-group"><label>Début pause</label>${timePicker(ds,'pstart',psVal)}</div>
+          <div class="form-group"><label>Fin pause</label>${timePicker(ds,'pend',peVal)}</div>
         </div>
         <div class="form-group" style="margin-bottom:10px">
           <label>Lieu de pause</label>
           <input type="text" placeholder="ex: Saint-Quentin, Amiens…" value="${placeVal}" onchange="saveWeekDay('${ds}','place',this.value)">
         </div>
-        <button class="pause-toggle ${toggleClass}" onclick="togglePauseDeduct('${ds}')">
-          <span class="toggle-dot"></span>
-          <span>${toggleLabel}</span>
+        <button class="pause-toggle ${toggleCls}" onclick="togglePauseDeduct('${ds}')">
+          <span class="toggle-dot"></span><span>${toggleLbl}</span>
         </button>
         <div class="day-hours-result">
           <div>
-            <div class="day-hours-val" id="res-${ds}">${hoursDisplay}</div>
-            <div class="day-hours-detail" id="det-${ds}">${pauseDeducted && psVal && peVal ? 'Pause déduite' : !pauseDeducted && psVal ? 'Pause non comptabilisée' : 'Heures travaillées'}</div>
+            <div class="day-hours-val">${hoursDisplay}</div>
+            <div class="day-hours-detail">${pauseDeducted&&psVal&&peVal?'Pause déduite':!pauseDeducted&&psVal?'Pause non comptabilisée':'Heures travaillées'}</div>
           </div>
-          <div style="font-size:0.65rem;color:var(--gray-400);text-align:right">
-            ${sh ? `<b style="color:var(--blue-700)">${sh.code}</b>` : '<span style="color:var(--gray-300)">Pas de poste</span>'}
-          </div>
+          ${sh?`<div style="text-align:right"><span class="day-card-poste ${p.cls}" style="font-size:0.75rem">${sh.code}</span></div>`:''}
         </div>
-      </div>
-    </div>`;
+      </div>`;
+    container.appendChild(card);
+
+    // Restore open state — auto-open today only on first render
+    const shouldOpen = openDays.has(ds) || (isToday && openDays.size === 0 && weekOffset === 0);
+    if(shouldOpen){
+      card.querySelector('.day-card-body').style.display='block';
+      const chev=card.querySelector('.day-card-chevron');
+      if(chev) chev.classList.add('open');
+      openDays.add(ds);
+    }
   }
 
   document.getElementById('weekTotal').textContent = minsToHHMM(totalMins);
-  saveWeekToHistory();
 }
 
-function toggleDay(ds) {
-  const body = document.getElementById('body-'+ds);
-  body.style.display = body.style.display === 'none' ? 'block' : 'none';
+// Get background color from CSS class name for inline style
+function getCssVar(cls){
+  const map={
+    'p-matin':'#dbeafe','p-matin-v':'#a5c8f0',
+    'p-apmidi':'#ffedd5','p-apmidi-v':'#fbbf80',
+    'p-jour':'#dcfce7','p-we':'#fce7f3',
+    'p-nuit':'#e0e7ff','p-off':'#f3f4f6','p-conge':'#ccfbf1'
+  };
+  return map[cls]||'';
 }
 
-function saveWeekDay(ds, field, val) {
-  if (!weekData[ds]) weekData[ds] = {};
-  weekData[ds][field] = val;
-  localStorage.setItem('gcal_week', JSON.stringify(weekData));
+function toggleDay(ds){
+  const body=document.getElementById('body-'+ds);
+  const chev=document.getElementById('chev-'+ds);
+  const open=body.style.display==='block';
+  body.style.display=open?'none':'block';
+  if(chev) chev.classList.toggle('open',!open);
+  if(open) openDays.delete(ds); else openDays.add(ds);
+}
+
+function saveWeekDay(ds,field,val){
+  if(!weekData[ds]) weekData[ds]={};
+  weekData[ds][field]=val;
+  localStorage.setItem('gcal_week',JSON.stringify(weekData));
+  // Save to history on real user input
+  const monday = getViewedMonday();
+  const weekNum = getISOWeek(monday);
+  saveWeekToHistory(monday, weekNum);
+  renderWeek();
+}
+function togglePauseDeduct(ds){
+  if(!weekData[ds]) weekData[ds]={};
+  weekData[ds].pauseDeducted = weekData[ds].pauseDeducted===false ? true : false;
+  localStorage.setItem('gcal_week',JSON.stringify(weekData));
+  const monday = getViewedMonday();
+  saveWeekToHistory(monday, getISOWeek(monday));
   renderWeek();
 }
 
-function togglePauseDeduct(ds) {
-  if (!weekData[ds]) weekData[ds] = {};
-  weekData[ds].pauseDeducted = weekData[ds].pauseDeducted === false ? true : false;
-  localStorage.setItem('gcal_week', JSON.stringify(weekData));
-  renderWeek();
-}
-
-function saveWeekToHistory() {
-  const monday = getMondayOf(today);
-  const wk = getISOWeek(today);
-  const key = `S${wk}-${today.getFullYear()}`;
-  const hist = JSON.parse(localStorage.getItem('gcal_hist') || '{}');
-  const snap = {};
-  for (let i=0;i<7;i++) {
-    const ds = dateStr(addDays(monday,i));
-    if (weekData[ds] || planning[ds]) snap[ds] = { week: weekData[ds]||{}, shift: planning[ds]||null };
+function saveWeekToHistory(monday, weekNum){
+  const key=`${monday.getFullYear()}-S${String(weekNum).padStart(2,'0')}`;
+  const hist=JSON.parse(localStorage.getItem('gcal_hist')||'{}');
+  const snap={};
+  for(let i=0;i<7;i++){
+    const ds=dateStr(addDays(monday,i));
+    if(weekData[ds]||planning[ds]) snap[ds]={week:weekData[ds]||{},shift:planning[ds]||null};
   }
-  hist[key] = { week: wk, year: today.getFullYear(), label: document.getElementById('weekRange').textContent, snap };
-  localStorage.setItem('gcal_hist', JSON.stringify(hist));
+  const rangeLabel=document.getElementById('weekRange').textContent;
+  hist[key]={week:weekNum,year:monday.getFullYear(),label:rangeLabel,snap};
+  localStorage.setItem('gcal_hist',JSON.stringify(hist));
+}
+
+// ══════════════════════════════════════════════
+// CALENDAR
+// ══════════════════════════════════════════════
+function renderCalendar(){
+  document.getElementById('calLabel').textContent=`${MONTHS_FR[calMonth]} ${calYear}`;
+  const grid=document.getElementById('calGrid');
+  grid.innerHTML='';
+
+  ['L','M','M','J','V','S','D'].forEach(d=>{
+    const el=document.createElement('div'); el.className='cal-dow'; el.textContent=d; grid.appendChild(el);
+  });
+
+  const firstDay=new Date(calYear,calMonth,1).getDay();
+  const offset=firstDay===0?6:firstDay-1;
+  const daysInMonth=new Date(calYear,calMonth+1,0).getDate();
+
+  for(let i=0;i<offset;i++){ const el=document.createElement('div'); el.className='cal-day empty'; grid.appendChild(el); }
+
+  for(let d=1;d<=daysInMonth;d++){
+    const ds=`${calYear}-${String(calMonth+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+    const el=document.createElement('div');
+    el.className='cal-day';
+    if(ds===todayStr) el.classList.add('today');
+    if(ds===selectedDay) el.classList.add('selected');
+
+    const sh=planning[ds];
+    if(sh){
+      const p=POSTES[sh.code];
+      el.classList.add('has-poste',p.cls);
+      el.innerHTML=`<span class="day-num">${d}</span><span class="day-code">${sh.code}</span>`;
+    } else {
+      el.innerHTML=`<span class="day-num">${d}</span>`;
+    }
+    el.onclick=()=>selectCalDay(ds);
+    grid.appendChild(el);
+  }
+  updateCalStats();
+}
+
+function calPrev(){ calMonth--; if(calMonth<0){calMonth=11;calYear--;} selectedDay=null; document.getElementById('shiftPanel').style.display='none'; renderCalendar(); }
+function calNext(){ calMonth++; if(calMonth>11){calMonth=0;calYear++;} selectedDay=null; document.getElementById('shiftPanel').style.display='none'; renderCalendar(); }
+
+function selectCalDay(ds){ selectedDay=ds; renderCalendar(); showShiftPanel(ds); }
+
+function showShiftPanel(ds){
+  const el=document.getElementById('shiftPanel');
+  const[y,mo,d]=ds.split('-');
+  const dt=new Date(+y,+mo-1,+d);
+  const label=`${DAYS_FR[dt.getDay()]} ${d} ${MONTHS_FR[+mo-1]} ${y}`;
+  const sh=planning[ds];
+
+  let html=`<div class="shift-panel"><div class="shift-panel-date">${label}</div>`;
+  if(!sh){
+    html+=`<div style="color:var(--gray-400);font-size:0.82rem;margin-bottom:12px">Aucun poste enregistré.</div>`;
+  } else {
+    const p=POSTES[sh.code];
+    html+=`<div class="big-badge ${p.cls}">${sh.code} <span style="font-size:0.75rem;opacity:0.8">— ${p.label}</span></div>`;
+    if(sh.note) html+=`<div class="shift-note">📝 ${sh.note}</div>`;
+  }
+  html+=`<div class="panel-actions">
+    <button class="btn btn-outline" onclick="openShiftModal('${ds}')">✎ Modifier</button>
+    ${sh?`<button class="btn btn-danger" onclick="deleteShift('${ds}')">🗑</button>`:''}
+  </div></div>`;
+  el.innerHTML=html; el.style.display='block';
+}
+
+function deleteShift(ds){
+  if(!confirm('Supprimer ce poste ?')) return;
+  delete planning[ds];
+  localStorage.setItem('gcal_planning',JSON.stringify(planning));
+  document.getElementById('shiftPanel').style.display='none';
+  selectedDay=null; renderCalendar(); renderWeek();
+}
+
+function updateCalStats(){
+  const prefix=`${calYear}-${String(calMonth+1).padStart(2,'0')}`;
+  let jours=0,off=0,mins=0;
+  Object.keys(planning).forEach(ds=>{
+    if(!ds.startsWith(prefix)) return;
+    const p=POSTES[planning[ds].code];
+    if(p.cat==='off'||p.cat==='conge'){off++;return;}
+    jours++;
+  });
+  // Sum hours from weekData for this month
+  Object.keys(weekData).forEach(ds=>{
+    if(!ds.startsWith(prefix)) return;
+    const wd=weekData[ds];
+    if(wd.start&&wd.end){
+      let dur=toMins(wd.end)-toMins(wd.start); if(dur<0)dur+=24*60;
+      if(wd.pauseDeducted!==false&&wd.pstart&&wd.pend){ let pd=toMins(wd.pend)-toMins(wd.pstart); if(pd<0)pd+=24*60; dur=Math.max(0,dur-pd); }
+      mins+=dur;
+    }
+  });
+  document.getElementById('statJours').textContent=jours;
+  document.getElementById('statHeures').textContent=mins>0?minsToHHMM(mins):'—';
+  document.getElementById('statOff').textContent=off;
+}
+
+// ══════════════════════════════════════════════
+// MODAL
+// ══════════════════════════════════════════════
+function openShiftModal(ds){
+  modalDate=ds||selectedDay||todayStr;
+  selectedPosteCode=null;
+  const[y,mo,d]=modalDate.split('-');
+  const dt=new Date(+y,+mo-1,+d);
+  document.getElementById('modalDateLabel').textContent=`${DAYS_FR[dt.getDay()]} ${d} ${MONTHS_FR[+mo-1]} ${y}`;
+  document.querySelectorAll('.poste-chip').forEach(c=>c.classList.remove('selected'));
+  document.getElementById('shiftNote').value='';
+  const existing=planning[modalDate];
+  if(existing){
+    selectedPosteCode=existing.code;
+    document.getElementById('shiftNote').value=existing.note||'';
+    document.querySelectorAll(`.poste-chip[data-code="${existing.code}"]`).forEach(c=>c.classList.add('selected'));
+  }
+  document.getElementById('shiftModal').classList.add('open');
+}
+function closeShiftModal(){ document.getElementById('shiftModal').classList.remove('open'); }
+function confirmShift(){
+  if(!selectedPosteCode){alert('Choisis un poste !');return;}
+  planning[modalDate]={code:selectedPosteCode,note:document.getElementById('shiftNote').value};
+  localStorage.setItem('gcal_planning',JSON.stringify(planning));
+  closeShiftModal(); renderCalendar(); renderWeek();
+  if(selectedDay===modalDate) showShiftPanel(modalDate);
 }
 
 // ══════════════════════════════════════════════
 // HISTORIQUE
 // ══════════════════════════════════════════════
-function renderHistory() {
-  const hist = JSON.parse(localStorage.getItem('gcal_hist') || '{}');
-  const el = document.getElementById('histList');
-  const keys = Object.keys(hist).sort().reverse();
-  if (!keys.length) {
-    el.innerHTML = '<div class="empty-state"><div class="empty-icon">📋</div>Aucun historique disponible</div>';
-    return;
-  }
-
-  el.innerHTML = keys.map(key => {
-    const h = hist[key];
-    let totalMins = 0, jours = 0;
-    Object.values(h.snap||{}).forEach(d => {
-      const wd = d.week;
-      if (wd.start && wd.end) {
-        let dur = toMins(wd.end)-toMins(wd.start);
-        if (dur<0) dur+=24*60;
-        if (wd.pstart&&wd.pend) { let pd=toMins(wd.pend)-toMins(wd.pstart); if(pd<0)pd+=24*60; dur=Math.max(0,dur-pd); }
+function renderHistory(){
+  const hist=JSON.parse(localStorage.getItem('gcal_hist')||'{}');
+  const el=document.getElementById('histList');
+  const keys=Object.keys(hist).sort().reverse();
+  if(!keys.length){ el.innerHTML='<div class="empty-state"><div class="empty-icon">📋</div>Aucun historique disponible</div>'; return; }
+  el.innerHTML=keys.map(key=>{
+    const h=hist[key];
+    let totalMins=0,jours=0;
+    Object.values(h.snap||{}).forEach(d=>{
+      const wd=d.week;
+      if(wd.start&&wd.end){
+        let dur=toMins(wd.end)-toMins(wd.start); if(dur<0)dur+=24*60;
+        if(wd.pauseDeducted!==false&&wd.pstart&&wd.pend){let pd=toMins(wd.pend)-toMins(wd.pstart);if(pd<0)pd+=24*60;dur=Math.max(0,dur-pd);}
         totalMins+=dur; jours++;
       }
     });
-    return `<div class="card" style="margin-bottom:10px">
+    return`<div class="card" style="margin-bottom:9px">
       <div style="display:flex;align-items:center;justify-content:space-between">
         <div>
-          <div style="font-weight:800;font-size:0.9rem">Semaine ${h.week} — ${h.year}</div>
-          <div style="font-size:0.72rem;color:var(--gray-400);margin-top:2px">${h.label||''}</div>
+          <div style="font-weight:800;font-size:0.88rem">Semaine ${h.week} — ${h.year}</div>
+          <div style="font-size:0.7rem;color:var(--gray-400);margin-top:2px">${h.label||''}</div>
         </div>
         <div style="text-align:right">
           <div style="font-family:'IBM Plex Mono',monospace;font-size:1.2rem;color:var(--blue-700);font-weight:600">${minsToHHMM(totalMins)}</div>
-          <div style="font-size:0.62rem;color:var(--gray-400)">${jours} jour${jours>1?'s':''} saisi${jours>1?'s':''}</div>
+          <div style="font-size:0.6rem;color:var(--gray-400)">${jours} jour${jours>1?'s':''} saisi${jours>1?'s':''}</div>
         </div>
       </div>
     </div>`;
   }).join('');
 }
-
-function clearAll() {
-  if (!confirm('Effacer tout l\'historique ?')) return;
+function showClearConfirm(){
+  document.getElementById('clearConfirm').style.display='block';
+}
+function hideClearConfirm(){
+  document.getElementById('clearConfirm').style.display='none';
+}
+function confirmClearAll(){
   localStorage.removeItem('gcal_hist');
+  hideClearConfirm();
   renderHistory();
 }
 
 // ══════════════════════════════════════════════
 // PWA INSTALL
 // ══════════════════════════════════════════════
-window.addEventListener('beforeinstallprompt', e => {
-  e.preventDefault();
-  deferredPrompt = e;
+window.addEventListener('beforeinstallprompt',e=>{
+  e.preventDefault(); deferredPrompt=e;
   document.getElementById('installBar').classList.add('visible');
 });
-document.getElementById('installBtn').addEventListener('click', () => {
-  if (deferredPrompt) {
-    deferredPrompt.prompt();
-    deferredPrompt.userChoice.then(() => {
-      deferredPrompt = null;
-      document.getElementById('installBar').classList.remove('visible');
-    });
-  }
+document.getElementById('installBtn').addEventListener('click',()=>{
+  if(deferredPrompt){ deferredPrompt.prompt(); deferredPrompt.userChoice.then(()=>{ deferredPrompt=null; document.getElementById('installBar').classList.remove('visible'); }); }
 });
 </script>
 </body>
